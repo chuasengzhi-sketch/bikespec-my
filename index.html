@@ -494,6 +494,72 @@
       margin-top: 18px;
     }
 
+    .desktop-compare {
+      display: block;
+    }
+
+    .mobile-compare {
+      display: none;
+      margin-top: 18px;
+    }
+
+    .mobile-spec-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 18px rgba(15,17,21,0.06);
+    }
+
+    .mobile-spec-title {
+      background: var(--dark);
+      color: white;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .mobile-spec-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .mobile-spec-value {
+      padding: 13px;
+      border-right: 1px solid var(--line);
+      line-height: 1.45;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .mobile-spec-value:last-child {
+      border-right: none;
+    }
+
+    .mobile-bike-name {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+      line-height: 1.35;
+    }
+
+    .mobile-bike-data {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .mobile-spec-value.different {
+      background: var(--yellow);
+    }
+
+    .mobile-spec-value.better {
+      background: var(--green) !important;
+    }
+
     .summary-card {
       background: var(--surface-2);
       padding: 16px;
@@ -649,6 +715,24 @@
 
       .compare-summary {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .desktop-compare {
+        display: none;
+      }
+
+      .mobile-compare {
+        display: block;
+      }
+
+      .compare-summary {
+        gap: 8px;
+      }
+
+      .summary-card {
+        padding: 13px;
       }
     }
 
@@ -1193,6 +1277,7 @@
       ];
 
       let rows = "";
+      let mobileRows = "";
 
       specs.forEach(spec => {
         const value1 = safe(spec.v1);
@@ -1209,6 +1294,22 @@
             <td class="${class1}">${value1}</td>
             <td class="${class2}">${value2}</td>
           </tr>
+        `;
+
+        mobileRows += `
+          <div class="mobile-spec-card">
+            <div class="mobile-spec-title">${spec.label}</div>
+            <div class="mobile-spec-values">
+              <div class="mobile-spec-value ${class1}">
+                <div class="mobile-bike-name">${getBikeName(bike1)}</div>
+                <div class="mobile-bike-data">${value1}</div>
+              </div>
+              <div class="mobile-spec-value ${class2}">
+                <div class="mobile-bike-name">${getBikeName(bike2)}</div>
+                <div class="mobile-bike-data">${value2}</div>
+              </div>
+            </div>
+          </div>
         `;
       });
 
@@ -1228,15 +1329,21 @@
           </div>
         </div>
 
-        <div class="table-wrapper">
-          <table>
-            <tr>
-              <th>Spec</th>
-              <th>${getBikeName(bike1)}</th>
-              <th>${getBikeName(bike2)}</th>
-            </tr>
-            ${rows}
-          </table>
+        <div class="desktop-compare">
+          <div class="table-wrapper">
+            <table>
+              <tr>
+                <th>Spec</th>
+                <th>${getBikeName(bike1)}</th>
+                <th>${getBikeName(bike2)}</th>
+              </tr>
+              ${rows}
+            </table>
+          </div>
+        </div>
+
+        <div class="mobile-compare">
+          ${mobileRows}
         </div>
       `;
     }
